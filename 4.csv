@@ -1,0 +1,24 @@
+column,meaning,type,unit,allowed_range,missing_value_code
+request_id,Unique id of the connection request,text,-,"R25-00001 ... R25-03400, unique",none
+request_date,Date the customer filed the request,date,YYYY-MM-DD,2025-01-06 ... 2025-09-30,none
+request_month,Month of request_date,categorical,YYYY-MM,2025-01 ... 2025-09,none
+city,City,categorical,-,"Almaty, Astana, Shymkent, Aktau, Karaganda",none
+building_code,Anonymised building id,categorical,-,B-0001 ... B-0700,none
+building_type,Type of housing,categorical,-,"new_build, old_multistorey, private_house",none
+commission_year,Year the building was put into use,numeric,year,1965 ... 2025,none
+infra_preinstalled,"Telecom infrastructure (ducts, risers, fibre) laid during construction",boolean,-,True / False,raw empty -> filled from same building_code / type rule
+exclusive_other_operator,Developer/OSI let in only another operator,boolean,-,True / False,none
+access_party,Who grants access to the building,categorical,-,"developer, OSI/KSK, owner",none
+competitor_available,Another provider can connect this building,boolean,-,True / False,none
+segment,Group used in tests,categorical,-,"old_multistorey, private_house, new_build_infra_yes, new_build_infra_no",none
+channel,Where the request was filed,categorical,-,"online, office, call_center",none
+tariff_mbps,Ordered speed,numeric,Mbit/s,"100, 200, 500, 1000",none
+monthly_fee_kzt,Monthly fee (assumed grid),numeric,KZT / month,"5,990 ... 14,990",none
+days_feasibility,Stage 1: technical feasibility check,numeric,days,0 ... 180,raw 999 / negative -> empty
+days_access,Stage 2: getting access to the building,numeric,days,0 ... 180,raw 999 / negative -> empty; empty if not connected
+days_cabling,Stage 3: in-house cabling,numeric,days,0 ... 180,same as above
+days_install,Stage 4: wait for technician visit,numeric,days,0 ... 180,same as above
+status,Outcome of the request,categorical,-,"connected, cancelled, pending",none
+close_date,Date connected or cancelled,date,YYYY-MM-DD,<= 2025-12-31,empty if pending
+lead_days,TARGET 1: days from request to connection,numeric,days,0 ... 180,empty if not connected
+cancelled,TARGET 2: customer gave up (1) or not (0),numeric 0/1,-,"0, 1",empty if pending
